@@ -1,0 +1,163 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kritik 🎂</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#111,#222);
+color:white;
+text-align:center;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+.container{
+padding:40px 20px;
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+.name{
+color:#ffd700;
+}
+
+.message{
+max-width:600px;
+margin:auto;
+font-size:1.1rem;
+line-height:1.8;
+}
+
+.card{
+margin-top:30px;
+padding:20px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.flag{
+position:fixed;
+top:-50px;
+font-size:32px;
+pointer-events:none;
+animation:fall linear forwards;
+z-index:999;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+
+@media(max-width:600px){
+h1{
+font-size:2rem;
+}
+.message{
+font-size:1rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday <span class="name">Kritik</span> 🎂</h1>
+
+<div class="message">
+May your birthday be filled with happiness,
+success, laughter and unforgettable memories! ❤️
+</div>
+
+<div class="card">
+<h2>😂 Height Special</h2>
+
+<p>Bro is so short, even his shadow looks taller than him.</p>
+
+<p>Kritik doesn't look up to people... he literally has to. 😆</p>
+</div>
+
+</div>
+
+<script>
+
+// Opening Confetti Blast
+window.onload = () => {
+
+confetti({
+particleCount:250,
+spread:180,
+origin:{y:0.6}
+});
+
+dropFlags();
+};
+
+// Continuous Confetti
+setInterval(() => {
+
+confetti({
+particleCount:70,
+spread:90,
+startVelocity:35,
+origin:{
+x:Math.random(),
+y:0
+}
+});
+
+},2500);
+
+// Falling LGBTQ+ Flags
+function dropFlags(){
+
+const flags=["🏳️‍🌈","🏳️‍⚧️"];
+
+for(let i=0;i<40;i++){
+
+let flag=document.createElement("div");
+
+flag.classList.add("flag");
+
+flag.innerHTML=
+flags[Math.floor(Math.random()*flags.length)];
+
+flag.style.left=Math.random()*100+"vw";
+
+flag.style.animationDuration=
+(4+Math.random()*4)+"s";
+
+flag.style.animationDelay=
+(Math.random()*2)+"s";
+
+document.body.appendChild(flag);
+}
+}
+
+</script>
+
+</body>
+</html>
+```
